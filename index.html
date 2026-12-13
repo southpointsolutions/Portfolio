@@ -34,12 +34,12 @@ a{color:inherit;text-decoration:none}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
 .id{padding:clamp(20px,2.6vw,36px) 0 0 var(--pad);font-size:clamp(13px,1.1vw,15px);line-height:1.5}
 .id b{font-weight:600;display:block}
-.photo{position:relative;flex:none;width:clamp(150px,22vw,320px);aspect-ratio:4/3;background:var(--panel);overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-.photo .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px}
+.photo{position:relative;flex:none;width:clamp(150px,22vw,320px);aspect-ratio:3/4;margin:clamp(20px,2.6vw,36px) var(--pad) 0 0;background:var(--panel);overflow:hidden}
+.photo.has-img{aspect-ratio:auto}
+.photo img{width:100%;height:auto}
 
 /* hero */
-.hero{padding:clamp(56px,9vw,150px) var(--pad) clamp(56px,8vw,120px)}
+.hero{padding:clamp(40px,6vw,96px) var(--pad) clamp(56px,8vw,120px)}
 h1{font-weight:400;font-size:clamp(2.4rem,7.2vw,7.4rem);line-height:1;letter-spacing:-.035em;max-width:12.5em;text-wrap:balance}
 .word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
 .word>span{display:inline-block}
@@ -54,12 +54,12 @@ h1{font-weight:400;font-size:clamp(2.4rem,7.2vw,7.4rem);line-height:1;letter-spa
 .btn-t{display:grid;justify-items:center;overflow:hidden;line-height:1.2}
 .btn-t>span{grid-area:1/1;transition:transform .45s var(--out)}
 .btn-t .b{transform:translateY(140%)}
-.btn.done .a{transform:translateY(-140%)}
-.btn.done .b{transform:none}
+.done .a{transform:translateY(-140%)}
+.done .b{transform:none}
 
 /* projects */
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:clamp(20px,2.5vw,32px) 0 clamp(24px,3.4vw,48px)}
-h2{font-weight:400;font-size:clamp(1.9rem,3.6vw,3.4rem);line-height:1.05;letter-spacing:-.03em}
+h2{font-weight:400;font-size:clamp(2.2rem,5vw,4.6rem);line-height:1.05;letter-spacing:-.03em}
 .meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .gallery{display:grid;gap:clamp(20px,3vw,40px)}
 .frame{position:relative;overflow:hidden;background:var(--panel)}
@@ -73,20 +73,35 @@ figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:12px;
 .js .shot.in .frame img{transform:none}
 .js .shot.in:hover .frame img{transform:scale(1.018)}
 
-/* about */
-.about{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:clamp(64px,9vw,140px) var(--pad)}
-.about h3{grid-column:1/5;font-weight:400;font-size:13px;color:var(--muted)}
-.about p{grid-column:5/11;max-width:52ch;font-size:clamp(14px,1.2vw,17px);color:var(--muted)}
+/* about + contact */
+.about,.social{margin-top:clamp(72px,10vw,150px)}
+.lead{max-width:30em;font-size:clamp(1.2rem,2.2vw,2rem);line-height:1.35;letter-spacing:-.015em}
+.social .rule{margin-bottom:clamp(24px,3vw,40px)}
+.cta{font-weight:400;font-size:clamp(2.2rem,6.4vw,6.4rem);line-height:1;letter-spacing:-.035em;max-width:11em;text-wrap:balance}
+.contact-list{margin-top:clamp(32px,5vw,72px);display:grid;gap:clamp(10px,1.6vw,20px)}
+.big{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;width:fit-content;max-width:100%;padding:0;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.big .k{min-width:5.5em;font-size:13px;color:var(--muted)}
+.big .v{font-size:clamp(1.6rem,4.6vw,4.2rem);line-height:1.1;letter-spacing:-.03em;padding-bottom:.08em;word-break:break-all;background:linear-gradient(var(--text),var(--text)) 0 100%/0 2px no-repeat,linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat;transition:background-size .55s var(--out)}
+.big:hover .v,.big:focus-visible .v{background-size:100% 2px,100% 1px}
+.big:hover .tag,.big:focus-visible .tag{color:var(--bg)}
+.big:hover .tag::before,.big:focus-visible .tag::before{transform:scaleY(1)}
 
-/* social */
-.rows{list-style:none;border-top:1px solid var(--line)}
-.row{border-bottom:1px solid var(--line)}
-.row-in{display:grid;grid-template-columns:minmax(90px,1fr) 3fr auto;align-items:center;gap:16px;padding:clamp(20px,2.4vw,32px) 0}
-.k{color:var(--muted);font-size:13px}
-.v{font-size:clamp(1.1rem,2.2vw,1.9rem);letter-spacing:-.02em;transition:transform .5s var(--out);word-break:break-all}
-a.row-in:hover .v{transform:translateX(12px)}
-a.row-in .go{font-size:13px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--out)}
-a.row-in:hover .go{background-size:100% 1px}
+/* gallery focus + nav + viewer */
+.frame img{cursor:zoom-in}
+.shot{transition:opacity .45s var(--out)}
+figcaption span:first-child{color:var(--text);font-weight:500;font-size:14px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-101%);visibility:hidden;transition:transform .5s var(--out),visibility 0s .5s}
+.nav.show{transform:none;visibility:visible;transition-delay:0s}
+.nav span{display:flex;gap:clamp(18px,3vw,36px)}
+.nav a{font-size:13px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--out)}
+.nav a:hover{background-size:100% 1px}
+.nav-name{font-weight:600}
+html{scroll-padding-top:56px}
+.lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:clamp(16px,4vw,56px) clamp(16px,4vw,56px) 72px;background:var(--bg);opacity:0;visibility:hidden;cursor:zoom-out;transition:opacity .35s var(--out),visibility 0s .35s}
+.lb.open{opacity:1;visibility:visible;transition-delay:0s}
+.lb img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;transform:scale(.97);transition:transform .5s var(--out)}
+.lb.open img{transform:none}
+.lb p{position:absolute;left:var(--pad);right:var(--pad);bottom:22px;display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted)}
 
 /* footer */
 .foot{display:flex;justify-content:space-between;gap:16px;padding-block:28px 36px;margin-top:clamp(64px,9vw,140px);font-size:13px;color:var(--muted)}
@@ -103,10 +118,10 @@ a.row-in:hover .go{background-size:100% 1px}
 .loaded .word>span{transform:none;transition:transform 1s var(--out);transition-delay:calc(.3s + var(--i)*.07s)}
 
 @media (max-width:720px){
-  .about h3,.about p{grid-column:1/-1}
-  .row-in{grid-template-columns:1fr auto}
-  .row-in .k{grid-column:1/-1}
+  .nav-name{display:none}
+  .nav{justify-content:flex-end}
 }
+@media (hover:hover){.gallery:hover .shot:not(:hover){opacity:.5}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -115,6 +130,7 @@ a.row-in:hover .go{background-size:100% 1px}
 </style>
 </head>
 <body id="top">
+<nav class="nav" id="nav" aria-label="Sections"><a class="nav-name" href="#top">ft_Mike_2008</a><span><a href="#projects">Work</a><a href="#about">About</a><a href="#social">Contact</a></span></nav>
 
 <header class="top">
   <div class="id">
@@ -147,31 +163,20 @@ a.row-in:hover .go{background-size:100% 1px}
     <div class="gallery" id="gallery"></div>
   </section>
 
-  <section class="about">
-    <h3>About the work</h3>
+  <section class="about wrap" id="about">
+    <div class="rule"></div>
+    <div class="sec-head"><h2>About</h2></div>
     <!-- EDIT: replace with your own words -->
-    <p>Good UI is more than how a menu looks. It is hierarchy, spacing, timing and the small details that make a game feel finished. I design and build interfaces for Roblox, from the first layout to the last tween, so players never have to think about the interface at all.</p>
+    <p class="lead">Good UI is more than how a menu looks. It is hierarchy, spacing, timing and the small details that make a game feel finished. I design and build interfaces for Roblox, from the first layout to the last tween, so players never have to think about the interface at all.</p>
   </section>
 
   <section class="social wrap" id="social">
-    <div class="rule" style="display:none"></div>
-    <div class="sec-head">
-      <h2>Social</h2>
-      <span class="meta">Message me on either</span>
+    <div class="rule"></div>
+    <h2 class="cta">Need UI for your game? Message me.</h2>
+    <div class="contact-list">
+      <a class="big" href="https://x.com/ft_mike_2008" target="_blank" rel="noopener noreferrer"><span class="k">X</span><span class="v">@ft_mike_2008</span></a>
+      <button class="big" type="button" data-copy="ft_mike_2008" aria-label="Copy Discord username ft_mike_2008"><span class="k">Discord</span><span class="v">ft_mike_2008</span><span class="btn tag"><span class="btn-t"><span class="a">Copy</span><span class="b" aria-hidden="true">Copied</span></span></span></button>
     </div>
-    <ul class="rows">
-      <li class="row">
-        <a class="row-in" href="https://x.com/ft_mike_2008" target="_blank" rel="noopener noreferrer">
-          <span class="k">X</span><span class="v">@ft_mike_2008</span><span class="go">Open profile</span>
-        </a>
-      </li>
-      <li class="row">
-        <div class="row-in">
-          <span class="k">Discord</span><span class="v">ft_mike_2008</span>
-          <button class="btn" type="button" data-copy="ft_mike_2008" aria-label="Copy Discord username"><span class="btn-t"><span class="a">Copy</span><span class="b" aria-hidden="true">Copied</span></span></button>
-        </div>
-      </li>
-    </ul>
     <span class="sr" role="status" id="status"></span>
   </section>
 </main>
@@ -180,6 +185,8 @@ a.row-in:hover .go{background-size:100% 1px}
   <span>&copy; <span id="year">2026</span> Mike</span>
   <a href="#top">Back to top</a>
 </footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><img alt=""><p><span id="lb-c"></span><span>Arrow keys to browse. Click to close.</span></p></div>
 
 <script>
 (() => {
@@ -226,7 +233,7 @@ a.row-in:hover .go{background-size:100% 1px}
     const cap = document.createElement('figcaption');
     const a = document.createElement('span'), b = document.createElement('span');
     a.textContent = pad(n); b.textContent = CAPTIONS[n] || 'UI concept';
-    cap.append(a, b);
+    cap.append(b, a);
     if (content instanceof Node) frame.appendChild(content); else { frame.classList.add('is-ph'); frame.innerHTML = content; }
     blank ? fig.append(frame) : fig.append(frame, cap); list.appendChild(fig); watch(fig);
   }
@@ -250,7 +257,7 @@ a.row-in:hover .go{background-size:100% 1px}
   gallery();
 
   /* profile photo (optional) */
-  find('profile', null).then((r) => { if (!r) return; r.img.alt = 'Portrait of ft_Mike_2008'; $('#photo').appendChild(r.img); const p = $('#photo .ph'); if (p) p.remove(); });
+  find('profile', null).then((r) => { if (!r) return; r.img.alt = 'Portrait of ft_Mike_2008'; $('#photo').classList.add('has-img'); $('#photo').appendChild(r.img); });
 
   /* copy button */
   const status = $('#status');
@@ -266,6 +273,28 @@ a.row-in:hover .go{background-size:100% 1px}
     status.textContent = ok ? 'Discord username copied' : 'Copy failed';
     btn.classList.add('done'); clearTimeout(btn._t); btn._t = setTimeout(() => btn.classList.remove('done'), 1800);
   }));
+
+  /* image viewer */
+  const lb = $('#lb'), lbImg = lb.querySelector('img'), lbC = $('#lb-c'); let cur = -1, sx = 0;
+  const imgs = () => [...document.querySelectorAll('.shot .frame img')];
+  function show(i) {
+    const a = imgs(); if (!a.length) return;
+    cur = (i + a.length) % a.length; lbImg.src = a[cur].src; lbImg.alt = a[cur].alt;
+    lbC.textContent = `${pad(cur + 1)} / ${pad(a.length)}`; lb.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  const hide = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+  list.addEventListener('click', (e) => { const im = e.target.closest('.frame img'); if (im) show(imgs().indexOf(im)); });
+  lb.addEventListener('click', hide);
+  lb.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) { e.preventDefault(); show(cur + (dx < 0 ? 1 : -1)); } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') hide(); else if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1);
+  });
+
+  /* section nav appears after the hero */
+  const nav = $('#nav');
+  addEventListener('scroll', () => nav.classList.toggle('show', scrollY > innerHeight * .6), { passive: true });
 
   $('#year').textContent = new Date().getFullYear();
 
