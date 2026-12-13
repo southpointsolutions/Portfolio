@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ft_Mike_2008 | Roblox UI Designer</title>
+<meta name="description" content="Portfolio of ft_Mike_2008, a Roblox UI designer and developer. Game menus, HUDs and interface concepts.">
+<meta name="theme-color" content="#121314">
+<link rel="icon" href="data:,">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121314; --panel:#1a1b1d; --line:rgba(255,255,255,.13);
+  --text:#f2f2f0; --muted:#8f9094;
+  --pad:clamp(20px,4vw,56px);
+  --out:cubic-bezier(.22,.7,.2,1); --inout:cubic-bezier(.77,0,.18,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 14px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--text);color:var(--bg)}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.wrap{padding-inline:var(--pad)}
+.rule{height:1px;background:var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top bar: identity left, photo flush top-right */
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.id{padding:clamp(20px,2.6vw,36px) 0 0 var(--pad);font-size:clamp(13px,1.1vw,15px);line-height:1.5}
+.id b{font-weight:600;display:block}
+.photo{position:relative;flex:none;width:clamp(150px,22vw,320px);aspect-ratio:4/3;background:var(--panel);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px}
+
+/* hero */
+.hero{padding:clamp(56px,9vw,150px) var(--pad) clamp(56px,8vw,120px)}
+h1{font-weight:400;font-size:clamp(2.4rem,7.2vw,7.4rem);line-height:1;letter-spacing:-.035em;max-width:12.5em;text-wrap:balance}
+.word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.word>span{display:inline-block}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-top:clamp(28px,4vw,56px)}
+.intro p{max-width:34ch;color:var(--muted);font-size:clamp(13px,1.05vw,15px)}
+
+/* square buttons: fill wipes up on hover */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-width:120px;padding:14px 22px;border:1px solid var(--text);border-radius:0;background:transparent;color:var(--text);font:500 13px/1 "Inter Tight",system-ui,sans-serif;cursor:pointer;transition:color .45s var(--out)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--text);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--out)}
+.btn:hover,.btn:focus-visible{color:var(--bg)}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleY(1)}
+.btn-t{display:grid;justify-items:center;overflow:hidden;line-height:1.2}
+.btn-t>span{grid-area:1/1;transition:transform .45s var(--out)}
+.btn-t .b{transform:translateY(140%)}
+.btn.done .a{transform:translateY(-140%)}
+.btn.done .b{transform:none}
+
+/* projects */
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:clamp(20px,2.5vw,32px) 0 clamp(24px,3.4vw,48px)}
+h2{font-weight:400;font-size:clamp(1.9rem,3.6vw,3.4rem);line-height:1.05;letter-spacing:-.03em}
+.meta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gallery{display:grid;gap:clamp(20px,3vw,40px)}
+.frame{position:relative;overflow:hidden;background:var(--panel)}
+.frame img{width:100%;height:auto;max-height:88vh;object-fit:contain;margin:0 auto;transition:transform 1.6s var(--out)}
+.frame.is-ph{aspect-ratio:16/9;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted);text-align:center;font-size:13px}
+.frame.is-ph b{display:block;color:var(--text);font-weight:500;font-size:clamp(1.4rem,3vw,2.4rem);letter-spacing:-.02em;margin-bottom:6px}
+figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:12px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.js .shot .frame{clip-path:inset(0 0 100% 0)}
+.js .shot .frame img{transform:scale(1.07)}
+.js .shot.in .frame{clip-path:inset(0);transition:clip-path 1.2s var(--inout)}
+.js .shot.in .frame img{transform:none}
+.js .shot.in:hover .frame img{transform:scale(1.018)}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:clamp(64px,9vw,140px) var(--pad)}
+.about h3{grid-column:1/5;font-weight:400;font-size:13px;color:var(--muted)}
+.about p{grid-column:5/11;max-width:52ch;font-size:clamp(14px,1.2vw,17px);color:var(--muted)}
+
+/* social */
+.rows{list-style:none;border-top:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}
+.row-in{display:grid;grid-template-columns:minmax(90px,1fr) 3fr auto;align-items:center;gap:16px;padding:clamp(20px,2.4vw,32px) 0}
+.k{color:var(--muted);font-size:13px}
+.v{font-size:clamp(1.1rem,2.2vw,1.9rem);letter-spacing:-.02em;transition:transform .5s var(--out);word-break:break-all}
+a.row-in:hover .v{transform:translateX(12px)}
+a.row-in .go{font-size:13px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--out)}
+a.row-in:hover .go{background-size:100% 1px}
+
+/* footer */
+.foot{display:flex;justify-content:space-between;gap:16px;padding-block:28px 36px;margin-top:clamp(64px,9vw,140px);font-size:13px;color:var(--muted)}
+.foot a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--out),color .3s}
+.foot a:hover{background-size:100% 1px;color:var(--text)}
+
+/* one load sequence */
+.js .id>*,.js .intro>*{opacity:0;transform:translateY(12px)}
+.js .photo{clip-path:inset(0 0 100% 0)}
+.js .word>span{transform:translateY(110%)}
+.loaded .id>*,.loaded .intro>*{opacity:1;transform:none;transition:opacity .8s var(--out),transform .8s var(--out);transition-delay:calc(.1s + var(--d,0)*.12s)}
+.loaded .intro>*{transition-delay:calc(.9s + var(--d,0)*.12s)}
+.loaded .photo{clip-path:inset(0);transition:clip-path 1.1s var(--inout) .15s}
+.loaded .word>span{transform:none;transition:transform 1s var(--out);transition-delay:calc(.3s + var(--i)*.07s)}
+
+@media (max-width:720px){
+  .about h3,.about p{grid-column:1/-1}
+  .row-in{grid-template-columns:1fr auto}
+  .row-in .k{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .id>*,.js .intro>*,.js .photo,.js .word>span,.js .shot .frame,.js .shot .frame img{opacity:1!important;transform:none!important;clip-path:none!important}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="id">
+    <!-- EDIT: your name, title and years of experience -->
+    <b style="--d:0">ft_Mike_2008</b>
+    <span style="--d:1;display:block">UI Designer | Roblox Developer</span>
+    <span style="--d:2;display:block">[X] Years of Experience</span>
+  </div>
+  <!-- EDIT: put your photo in the main folder named profile.png / profile.jpg / profile.webp -->
+  <div class="photo" id="photo"></div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 id="headline">Making the games of Roblox Feel REAL.</h1>
+    <div class="intro">
+      <!-- EDIT: short intro -->
+      <p style="--d:0">I design the UI for Roblox games. Contact me if you need UI done.</p>
+      <a class="btn" href="#social" style="--d:1"><span class="btn-t"><span class="a">Get in touch</span><span class="b" aria-hidden="true">Get in touch</span></span></a>
+    </div>
+  </section>
+
+  <section class="projects wrap" id="projects">
+    <div class="rule"></div>
+    <div class="sec-head">
+      <h2>UI Projects</h2>
+      <span class="meta" id="count"></span>
+    </div>
+    <!-- Images are loaded automatically from the UI folder: UI/1.png, UI/2.jpg, UI/3.webp ... -->
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="about">
+    <h3>About the work</h3>
+    <!-- EDIT: replace with your own words -->
+    <p>Good UI is more than how a menu looks. It is hierarchy, spacing, timing and the small details that make a game feel finished. I design and build interfaces for Roblox, from the first layout to the last tween, so players never have to think about the interface at all.</p>
+  </section>
+
+  <section class="social wrap" id="social">
+    <div class="rule" style="display:none"></div>
+    <div class="sec-head">
+      <h2>Social</h2>
+      <span class="meta">Message me on either</span>
+    </div>
+    <ul class="rows">
+      <li class="row">
+        <a class="row-in" href="https://x.com/ft_mike_2008" target="_blank" rel="noopener noreferrer">
+          <span class="k">X</span><span class="v">@ft_mike_2008</span><span class="go">Open profile</span>
+        </a>
+      </li>
+      <li class="row">
+        <div class="row-in">
+          <span class="k">Discord</span><span class="v">ft_mike_2008</span>
+          <button class="btn" type="button" data-copy="ft_mike_2008" aria-label="Copy Discord username"><span class="btn-t"><span class="a">Copy</span><span class="b" aria-hidden="true">Copied</span></span></button>
+        </div>
+      </li>
+    </ul>
+    <span class="sr" role="status" id="status"></span>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span>&copy; <span id="year">2026</span> Mike</span>
+  <a href="#top">Back to top</a>
+</footer>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const pad = (n) => String(n).padStart(2, '0');
+
+  /* OPTIONAL: captions for your images, by number. Example: 1: "Inventory menu" */
+  const CAPTIONS = {};
+
+  const EXTS = ['png','jpg','jpeg','webp','gif','avif','jfif','svg','bmp','PNG','JPG','JPEG','WEBP','GIF'];
+  const MAX = 300, BATCH = 3;
+
+  /* headline: split into words for the load reveal */
+  const h1 = $('#headline');
+  const words = h1.textContent.trim().split(/\s+/);
+  h1.setAttribute('aria-label', words.join(' '));
+  h1.textContent = '';
+  words.forEach((w, i) => {
+    const o = document.createElement('span'); o.className = 'word'; o.setAttribute('aria-hidden', 'true');
+    const s = document.createElement('span'); s.textContent = w; s.style.setProperty('--i', i);
+    o.appendChild(s); h1.appendChild(o);
+    if (i < words.length - 1) h1.appendChild(document.createTextNode(' '));
+  });
+
+  /* scroll reveal for gallery images */
+  let booted = false; const queue = [];
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1, rootMargin: '0px 0px -5% 0px' })
+    : null;
+  const watch = (el) => { if (!booted) return queue.push(el); io ? io.observe(el) : el.classList.add('in'); };
+
+  /* find an image by base name, trying common extensions */
+  const load = (src) => new Promise((res) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+  async function find(base, pref) {
+    if (pref) { const i = await load(`${base}.${pref}`); if (i) return { img: i, ext: pref }; }
+    const hits = await Promise.all(EXTS.filter((e) => e !== pref).map(async (e) => { const i = await load(`${base}.${e}`); return i && { img: i, ext: e }; }));
+    return hits.find(Boolean) || null;
+  }
+
+  const list = $('#gallery'), count = $('#count');
+  function shot(n, content, blank) {
+    const fig = document.createElement('figure'); fig.className = 'shot';
+    const frame = document.createElement('div'); frame.className = 'frame';
+    const cap = document.createElement('figcaption');
+    const a = document.createElement('span'), b = document.createElement('span');
+    a.textContent = pad(n); b.textContent = CAPTIONS[n] || 'UI concept';
+    cap.append(a, b);
+    if (content instanceof Node) frame.appendChild(content); else { frame.classList.add('is-ph'); frame.innerHTML = content; }
+    blank ? fig.append(frame) : fig.append(frame, cap); list.appendChild(fig); watch(fig);
+  }
+
+  async function gallery() {
+    const first = await find('UI/1', null);
+    if (!first) {            /* no images yet: three empty tiles, no text */
+      for (let n = 1; n <= 3; n++) shot(n, '', true);
+      return;
+    }
+    let total = 0, pref = first.ext;
+    const add = (r, n) => { r.img.alt = CAPTIONS[n] || `UI concept ${pad(n)}`; r.img.draggable = false; shot(n, r.img); total++; count.textContent = `${pad(total)} ${total === 1 ? 'concept' : 'concepts'}`; };
+    add(first, 1);
+    for (let n = 2; n <= MAX;) {
+      const nums = Array.from({ length: BATCH }, (_, i) => n + i);
+      const res = await Promise.all(nums.map((k) => find(`UI/${k}`, pref)));
+      for (let i = 0; i < res.length; i++) { if (!res[i]) return; pref = res[i].ext; add(res[i], nums[i]); }
+      n += BATCH;
+    }
+  }
+  gallery();
+
+  /* profile photo (optional) */
+  find('profile', null).then((r) => { if (!r) return; r.img.alt = 'Portrait of ft_Mike_2008'; $('#photo').appendChild(r.img); const p = $('#photo .ph'); if (p) p.remove(); });
+
+  /* copy button */
+  const status = $('#status');
+  document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy; let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; }
+    catch (_) {
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (_) {} t.remove();
+    }
+    btn.querySelector('.b').textContent = ok ? 'Copied' : 'Failed';
+    status.textContent = ok ? 'Discord username copied' : 'Copy failed';
+    btn.classList.add('done'); clearTimeout(btn._t); btn._t = setTimeout(() => btn.classList.remove('done'), 1800);
+  }));
+
+  $('#year').textContent = new Date().getFullYear();
+
+  /* start the load sequence once the font is ready */
+  Promise.race([document.fonts ? document.fonts.ready : 0, new Promise((r) => setTimeout(r, 900))]).then(() => {
+    document.body.classList.add('loaded'); booted = true; queue.forEach(watch);
+  });
+})();
+</script>
+</body>
+</html>
